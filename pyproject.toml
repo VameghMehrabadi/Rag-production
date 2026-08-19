@@ -9,6 +9,8 @@ dependencies = [
     "openai>=1.40",
     "qdrant-client>=1.9",
     "rank-bm25>=0.2.2",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
 ]
 
 [project.optional-dependencies]

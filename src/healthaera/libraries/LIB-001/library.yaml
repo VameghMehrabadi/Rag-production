@@ -1,6 +1,6 @@
 id: LIB-001
 name: Core AI Constitution
-version: 0.1.0
+version: 0.2.0
 tier: T0
 always_required: true
 components:

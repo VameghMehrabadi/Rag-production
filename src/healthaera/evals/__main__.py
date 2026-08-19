@@ -13,6 +13,8 @@ import os
 import sys
 from pathlib import Path
 
+from openai import APIError
+
 from healthaera.evals.loader import load_eval_sets, validate_coverage
 from healthaera.evals.runner import EvalRunner
 from healthaera.prompt_engine import load_registry
@@ -79,7 +81,13 @@ def main() -> int:
     for set_id in selected:
         eval_set = eval_sets[set_id]
         print(f"\n=== {set_id} ({eval_set.name}) -> {eval_set.component} ===")
-        for result in runner.run_set(eval_set):
+        try:
+            results = runner.run_set(eval_set)
+        except APIError as exc:
+            print(f"\nABORTED: model API error while running {set_id}: {exc}",
+                  file=sys.stderr)
+            return 2
+        for result in results:
             mark = "PASS" if result.passed else "FAIL"
             print(f"  [{mark}] {result.case_id}")
             if not result.passed:
